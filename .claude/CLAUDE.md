@@ -92,7 +92,7 @@ read it before working, and update the "Status" and "Next" sections when somethi
   Icons come from lucide-react.
 - Run: server `npm run dev`, then in `react/` run `npm run dev` → http://localhost:5173/zit-web/ (Vite proxies `/api` to 4586).
   Phone on the same Wi-Fi: `npm run dev -- --host`.
-- Tests in `react/`: `npm test` (188 tests, fake server in `src/test/utils.jsx`, PinMap mocked in `src/test/setup.jsx`
+- Tests in `react/`: `npm test` (189 tests, fake server in `src/test/utils.jsx`, PinMap mocked in `src/test/setup.jsx`
   except `PinMap.test.jsx`, which renders real Leaflet) and `npm run test:contract` (12 tests against a real server on
   `zit_test`). Lint: `npx eslint .`. `API_PROXY_TARGET=<url> npx vite` points the dev proxy at another API server.
 - Real-browser checks: Playwright with the installed Chrome, run through `server/tests/run.mjs` against `zit_test`
@@ -144,6 +144,10 @@ read it before working, and update the "Status" and "Next" sections when somethi
   `favicon.ico` (16/32/48) and `favicon-96x96.png`. Manifest `background_color` #050510. The old logo (all packs,
   `logo 1`, `logo-2`, `logo.jpeg`, `favicon.svg`, the stray `site.webmanifest`) and `vite-plugin-svgr` were removed.
   `homeScreenIcon.test.js` guards opacity / transparency, the .ico sizes and no unused files in the icon folder.
+- 2026-12-31 reversed times on a Hebrew phone: Chrome with a Hebrew UI forces `::-webkit-datetime-edit-fields-wrapper` to RTL,
+  and our flex wrap on it (index.css) laid the fields out backwards (11:02:00 looked like 00:02:11; the value and the offset
+  were right). The wrapper now has its own `direction: ltr`. Guarded by `src/test/dateInputDirection.test.js`. Real-browser
+  checks must also run Chrome with `--lang=he`: an English Chrome doesn't show this. Also: textareas use the app font.
 - Vitest on Windows: run it from a path with an uppercase drive (`D:\coding\...`). From `d:\...` every file fails with
   "Vitest failed to find the current suite" (Vitest loads twice under two path spellings).
 - The real DB has test accounts made on request. Their names are kept out of this file, which is public on GitHub.

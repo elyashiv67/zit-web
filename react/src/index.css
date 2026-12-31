@@ -180,7 +180,7 @@ button, input, select { font: inherit; color: inherit; }
 .input:focus-visible { outline: 2px solid var(--red); outline-offset: 0; box-shadow: none; border-color: var(--red); }
 .input-invalid { border-color: var(--red); border-width: 2px; }
 
-textarea.input { min-height: 96px; padding-block: 12px; resize: vertical; line-height: 1.5; }
+textarea.input { font-family: inherit; min-height: 96px; padding-block: 12px; resize: vertical; line-height: 1.5; }
 select.input { appearance: none; padding-inline-end: 36px; cursor: pointer; }
 select.input option { background: var(--surface); }
 
@@ -195,7 +195,10 @@ input[type='datetime-local'].input, input[type='date'].input {
     color-scheme: dark;
     font-variant-numeric: tabular-nums;
 }
+/* Chrome in Hebrew forces these inner fields to RTL even though the input is LTR, and a flexbox then lays them out
+   backwards (11:02:00 looks like 00:02:11), so the direction must be set here too */
 input[type='datetime-local'].input::-webkit-datetime-edit-fields-wrapper {
+    direction: ltr; margin-inline: auto;
     display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px;
 }
 @media (max-width: 600px) {
